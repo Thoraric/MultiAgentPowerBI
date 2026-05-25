@@ -1,0 +1,23 @@
+expression 'Errors in Sheet1' =
+		let
+		Source = Sheet1,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"Transaction_ID", "Product_ID", "Product_Name", "Quantity_Sold", "Revenue", "CurrencyA", "Revenue_DKK", "CurrencyB", "Date", "Store_ID", "Was_Bundle", "Possible_Error", "Original_Product_ID", "Original_Product_Name", "Region", "City", "Online_Store", "Item Description English", "Global launch", "Theme", "LEGO EURO RRP", "RRP Price DKK", "Age mark", "Box size", "Brick Count"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "Transaction_ID", "Product_ID", "Product_Name", "Quantity_Sold", "Revenue", "CurrencyA", "Revenue_DKK", "CurrencyB", "Date", "Store_ID", "Was_Bundle", "Possible_Error", "Original_Product_ID", "Original_Product_Name", "Region", "City", "Online_Store", "Item Description English", "Global launch", "Theme", "LEGO EURO RRP", "RRP Price DKK", "Age mark", "Box size", "Brick Count"})
+		in
+		  #"Reordered Columns"
+	lineageTag: 3f9a192c-9b48-4db3-8c84-92b0a26a04ad
+	queryGroup: 'Query Errors - 07-Mar-26 12:23:17'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

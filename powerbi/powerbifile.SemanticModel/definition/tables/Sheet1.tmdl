@@ -1,0 +1,243 @@
+table Sheet1
+	lineageTag: 0acd2dd0-2070-4f33-8409-6796f2f3a122
+
+	column Transaction_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: f727758b-5da1-4b8a-a083-b3b663c74f5d
+		summarizeBy: count
+		sourceColumn: Transaction_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 288211bf-3ca6-4a8d-8203-3bd3e8f48309
+		summarizeBy: count
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 4e17134b-c8e2-4f2a-93b7-16342cc273e6
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity_Sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e70c85e-de9c-4869-8fef-202fef82a6f2
+		summarizeBy: sum
+		sourceColumn: Quantity_Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: double
+		lineageTag: 7830a70e-ee65-43c7-af6a-34ecc8813c9f
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrencyA
+		dataType: string
+		lineageTag: 86f66d85-79d8-4e03-b471-1b13a2e93389
+		summarizeBy: none
+		sourceColumn: CurrencyA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue_DKK
+		dataType: double
+		lineageTag: ebac46c3-5cf7-4e37-86ba-6a819729f31f
+		summarizeBy: sum
+		sourceColumn: Revenue_DKK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrencyB
+		dataType: string
+		lineageTag: f7798d6e-a750-4390-bb1c-1cd8341347b8
+		summarizeBy: none
+		sourceColumn: CurrencyB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bdcfc506-272a-4b9a-9533-393d8029a23c
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 2f945c5d-2cc8-4463-89d5-f051d9607524
+			defaultHierarchy: LocalDateTable_db027d44-31cf-43c2-951c-9b8bbef577f0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Store_ID
+		dataType: string
+		lineageTag: 15aad51a-fefe-4b3b-8ce4-2cf784e63e2d
+		summarizeBy: none
+		sourceColumn: Store_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Was_Bundle
+		dataType: int64
+		formatString: 0
+		lineageTag: 16dbe97c-b710-4f13-ad01-e5dda4fc2ef4
+		summarizeBy: sum
+		sourceColumn: Was_Bundle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Possible_Error
+		dataType: int64
+		formatString: 0
+		lineageTag: 81ede732-3de1-4bec-92d3-3589b37d4d93
+		summarizeBy: sum
+		sourceColumn: Possible_Error
+
+		annotation SummarizationSetBy = Automatic
+
+	column Original_Product_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 61dddbf9-ecb6-4036-9f34-e72a8a4b4ad3
+		summarizeBy: count
+		sourceColumn: Original_Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Original_Product_Name
+		dataType: string
+		lineageTag: 172f7a16-23df-4ee7-a9c9-5e274036f7e9
+		summarizeBy: none
+		sourceColumn: Original_Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: fabf36fc-1006-428a-b3d7-d76e7f6e5edf
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 9eb53175-b880-4380-8691-c51fcd2b0377
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Online_Store
+		dataType: int64
+		formatString: 0
+		lineageTag: b12794f1-3bd6-4414-8958-57e97e668ee6
+		summarizeBy: sum
+		sourceColumn: Online_Store
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Description English'
+		dataType: string
+		lineageTag: cd8184bd-bafb-4f87-9369-7ec9c6628992
+		summarizeBy: none
+		sourceColumn: Item Description English
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Global launch'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0630d437-669c-46db-93d4-4dc82f62679c
+		summarizeBy: sum
+		sourceColumn: Global launch
+
+		annotation SummarizationSetBy = Automatic
+
+	column Theme
+		dataType: string
+		lineageTag: bb96164d-01ee-4eb7-af3c-d239abc46676
+		summarizeBy: none
+		sourceColumn: Theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LEGO EURO RRP'
+		dataType: double
+		lineageTag: bc7473a3-ef79-4dea-bd71-ab022cd3f40d
+		summarizeBy: sum
+		sourceColumn: LEGO EURO RRP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RRP Price DKK'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c9763de-3611-452d-9448-5c6873c53b82
+		summarizeBy: sum
+		sourceColumn: RRP Price DKK
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age mark'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34225e5b-fbf5-432c-a9c4-c529dfe5998c
+		summarizeBy: sum
+		sourceColumn: Age mark
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Box size'
+		dataType: string
+		lineageTag: 36782449-7c0c-400d-8a2d-51574b5625cc
+		summarizeBy: none
+		sourceColumn: Box size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brick Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: babf1166-cb5c-4ed2-b2b1-7c6a4c102023
+		summarizeBy: sum
+		sourceColumn: Brick Count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sheet1 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\projects\automatedagent\excel\sales_cleaned.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Transaction_ID", Int64.Type}, {"Product_ID", Int64.Type}, {"Product_Name", type text}, {"Quantity_Sold", Int64.Type}, {"Revenue", type number}, {"CurrencyA", type text}, {"Revenue_DKK", type number}, {"CurrencyB", type text}, {"Date", type date}, {"Store_ID", type text}, {"Was_Bundle", Int64.Type}, {"Possible_Error", Int64.Type}, {"Original_Product_ID", Int64.Type}, {"Original_Product_Name", type text}, {"Region", type text}, {"City", type text}, {"Online_Store", Int64.Type}, {"Item Description English", type text}, {"Global launch", Int64.Type}, {"Theme", type text}, {"LEGO EURO RRP", type number}, {"RRP Price DKK", Int64.Type}, {"Age mark", Int64.Type}, {"Box size", type text}, {"Brick Count", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

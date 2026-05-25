@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.6",
+  "id": "67bd138e-c459-4b93-a120-9ae14838e1cc",
+  "packageName": "com.barnabas522.coassistworkbot",
+  "developer": {
+    "name": "Barnabas Selymes",
+    "websiteUrl": "https://coassist-work-api.wonderfulisland-1bcd8a31.eastus.azurecontainerapps.io",
+    "privacyUrl": "https://coassist-work-api.wonderfulisland-1bcd8a31.eastus.azurecontainerapps.io/",
+    "termsOfUseUrl": "https://coassist-work-api.wonderfulisland-1bcd8a31.eastus.azurecontainerapps.io/"
+  },
+  "name": {
+    "short": "CoAssist Work Bot",
+    "full": "CoAssist Work Assistant Bot"
+  },
+  "description": {
+    "short": "CoAssist Power BI assistant.",
+    "full": "CoAssist Work Bot — Power BI assistant for Teams. Design reports, stage data, and run analyst reviews from chat."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#1155CC",
+  "bots": [
+    {
+      "botId": "acfd5e05-2524-47ed-b115-dd2666118c2f",
+      "scopes": [
+        "personal",
+        "team",
+        "groupchat"
+      ],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": [
+            "personal"
+          ],
+          "commands": [
+            {
+              "title": "help",
+              "description": "Show supported bot commands."
+            },
+            {
+              "title": "status <run_id>",
+              "description": "Show a run status."
+            },
+            {
+              "title": "approve <run_id> [reason]",
+              "description": "Approve a run."
+            },
+            {
+              "title": "execute <run_id>",
+              "description": "Execute an approved run."
+            },
+            {
+              "title": "create power bi",
+              "description": "Start guided report build flow."
+            },
+            {
+              "title": "what is happening",
+              "description": "Show current progress and references."
+            },
+            {
+              "title": "show ids",
+              "description": "Show technical IDs in responses."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": [
+    "coassist-work-api.wonderfulisland-1bcd8a31.eastus.azurecontainerapps.io",
+    "token.botframework.com"
+  ]
+}

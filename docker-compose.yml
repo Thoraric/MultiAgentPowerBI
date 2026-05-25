@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: pbip-editor-api
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_DATA_PATH=/app/data
+      - TEAMS_STATE_PATH=/app/data/teams-state
+      - TEAMS_STATE_BACKEND=${TEAMS_STATE_BACKEND:-file}
+      - TEAMS_STATE_CONTAINER=${TEAMS_STATE_CONTAINER:-teams-state}
+      - TEAMS_SESSION_BLOB_NAME=${TEAMS_SESSION_BLOB_NAME:-sessions.json}
+      - TEAMS_PREFERENCE_BLOB_NAME=${TEAMS_PREFERENCE_BLOB_NAME:-user-preferences.json}
+      - AZURE_SUBSCRIPTION_ID=${AZURE_SUBSCRIPTION_ID}
+      - AZURE_RESOURCE_GROUP=${AZURE_RESOURCE_GROUP}
+      - AZURE_AI_PROJECT_NAME=${AZURE_AI_PROJECT_NAME}
+      - AZURE_STORAGE_ACCOUNT=${AZURE_STORAGE_ACCOUNT}
+      - AZURE_STORAGE_KEY=${AZURE_STORAGE_KEY}
+      - AZURE_STORAGE_CONNECTION_STRING=${AZURE_STORAGE_CONNECTION_STRING}
+      - ENVIRONMENT=development
+    volumes:
+      - ./data:/app/data
+      - ./powerbi:/app/powerbi
+      - ./excel:/app/excel
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  default:
+    name: pbip-editor-network

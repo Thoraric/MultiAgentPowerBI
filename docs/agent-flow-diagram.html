@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Agent Orchestration Architecture — Flow Diagram</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap');
+
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2c5282;
+    --border: #d0d0d0;
+    --bg: #ffffff;
+    --fig-bg: #fafafa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'EB Garamond', 'Times New Roman', serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .authors {
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .date {
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  .abstract {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    margin-bottom: 36px;
+  }
+
+  .abstract h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .abstract p {
+    font-size: 1.02rem;
+    text-align: justify;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-top: 36px;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.02rem;
+    text-align: justify;
+    margin-bottom: 12px;
+  }
+
+  .figure {
+    background: var(--fig-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 16px 12px;
+    margin: 24px 0;
+    page-break-inside: avoid;
+  }
+
+  .figure .mermaid {
+    display: flex;
+    justify-content: center;
+  }
+
+  .figure svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    font-size: 0.92rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    margin: 16px 0;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.88rem;
+    background: #f4f4f4;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .footnote {
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 40px;
+  }
+
+  ol, ul {
+    margin: 8px 0 12px 24px;
+    font-size: 1.02rem;
+  }
+
+  li { margin-bottom: 4px; }
+
+  .parallel-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-family: 'Source Code Pro', monospace;
+    background: #e6f0ff;
+    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+
+  .seq-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-family: 'Source Code Pro', monospace;
+    background: #fff3e6;
+    color: #c05621;
+    padding: 1px 7px;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<h1>Multi-Agent Orchestration for Automated<br>Power BI Report Generation</h1>
+<p class="authors">Architecture Flow Diagram &amp; Agent Communication Reference</p>
+<p class="date">April 2026</p>
+
+<div class="abstract">
+  <h2>Abstract</h2>
+  <p>
+    This document presents the inter-agent communication architecture of a multi-agent system
+    designed for automated Power BI report generation and modification through natural language
+    commands in Microsoft Teams. The system comprises <strong>13 specialist agents</strong>
+    coordinated by a central orchestrator that employs two-phase parallel execution,
+    LLM-powered routing, background task scheduling, and post-execution quality control.
+    Unlike visual workflow builders (e.g., Azure AI Foundry), the orchestration is implemented
+    programmatically, enabling conditional branching, parallel fan-out/fan-in, and
+    cross-agent data dependencies that cannot be expressed in drag-and-drop paradigms.
+  </p>
+</div>
+
+<!-- ===== Section 1 ===== -->
+<h2>1. System Overview</h2>
+<p>
+  The system receives user messages from Microsoft Teams via the Bot Framework SDK.
+  Messages flow through a sequential decision pipeline before reaching the LLM-powered
+  router, which dispatches to one of several execution paths. The highest-level view
+  shows three tiers: <em>entry</em> (Teams adapter &rarr; message routing),
+  <em>orchestration</em> (parallel agent coordination), and <em>execution</em>
+  (stateless specialist agents).
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart TB
+    subgraph Entry["<b>Entry Tier</b> — Sequential"]
+        Teams["Microsoft Teams<br/>(Bot Framework SDK)"]
+        MR["MessageRouter<br/><code>message_router.py</code>"]
+        CA["ChatAgent<br/><code>chat_agent.py</code>"]
+    end
+
+    subgraph Orchestration["<b>Orchestration Tier</b> — Parallel Phases"]
+        SR["ServiceRunner<br/><code>services.py</code>"]
+        CAS["CompanyAssistantService<br/><code>company_assistant/service.py</code>"]
+        CL["ChecklistExecutor<br/><code>checklist.py</code>"]
+        FE["FlowEngine<br/><code>flow_engine.py</code>"]
+    end
+
+    subgraph Execution["<b>Execution Tier</b> — Stateless Agents"]
+        PA["PlannerAgent"]
+        DCA["DatabaseContextAgent"]
+        DSA["DatasetSampleAgent"]
+        AA["AnalystAgent"]
+        DBA["DatabaseAgent"]
+        PB["PBVIZAgent"]
+        MCP["MCP PBIP Editor Agent"]
+        ML["Microsoft Lists Agent"]
+        SP["SharePoint Files Agent"]
+        RA["ReportAssistantAgent"]
+        GA["GovernanceAgent"]
+        CVA["CustomVisualAgent"]
+        DRAG["Dashboard Guidelines RAG"]
+    end
+
+    Teams -->|"HTTP POST"| MR
+    MR -->|"LLM routing"| CA
+    CA -->|"tool_call"| MR
+    MR -->|"dispatch"| SR
+    SR -->|"submit_request()"| CAS
+    SR -->|"plan_and_execute()"| CL
+    SR -->|"wizard flow"| FE
+    FE -->|"_submit_build()"| CAS
+    CAS -->|"Phase 1 ∥"| DCA & DSA & DRAG & PB & MCP & ML & SP
+    CAS -->|"Phase 2 ∥"| DBA & AA
+    CAS -->|"Sequential"| PA & RA & GA
+    CL -->|"step dispatch"| SR
+  </div>
+  <figcaption><strong>Figure 1.</strong> Three-tier architecture overview. Arrows indicate invocation direction.
+  ∥ denotes parallel execution via <code>ThreadPoolExecutor</code>.</figcaption>
+</div>
+
+<!-- ===== Section 2 ===== -->
+<h2>2. Message Processing Pipeline</h2>
+<p>
+  Every inbound message traverses the <code>MessageRouter.process()</code> decision chain.
+  The router applies a series of early-exit checks before falling through to the LLM.
+  This design minimizes LLM latency for deterministic operations (commands, attachments,
+  guided flows) while reserving LLM inference for ambiguous natural-language requests.
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart TD
+    MSG["Inbound Message"] --> EMPTY{"Empty?"}
+    EMPTY -->|"Yes"| ATTACH["Check Attachments"]
+    EMPTY -->|"No"| CMD{"Direct Command?<br/><i>help, approve, status</i>"}
+    CMD -->|"Yes"| EXEC_CMD["Execute Command<br/>(no LLM)"]
+    CMD -->|"No"| FILE{"Has File<br/>Attachment?"}
+    FILE -->|"Excel/CSV"| FLOW_START["FlowEngine<br/>start_proactive_attachment()"]
+    FILE -->|"Image"| VIS_ANALYSIS["Visual Analysis<br/>Agent"]
+    FILE -->|"No"| GUIDED{"Active<br/>Guided Flow?"}
+    GUIDED -->|"Yes"| FLOW_STEP["FlowEngine<br/>handle_step()"]
+    GUIDED -->|"No"| LLM["ChatAgent.respond()<br/><i>LLM inference</i>"]
+    LLM --> TOOL{"Tool Call<br/>Detected?"}
+    TOOL -->|"Yes"| DISPATCH["_execute_action()<br/>dispatch table"]
+    TOOL -->|"No"| TEXT_REPLY["Return Text<br/>Response"]
+    DISPATCH --> SR_METHOD["ServiceRunner<br/>method"]
+  </div>
+  <figcaption><strong>Figure 2.</strong> <code>MessageRouter.process()</code> decision chain. Early exits bypass LLM inference for deterministic operations.</figcaption>
+</div>
+
+<!-- ===== Section 3 ===== -->
+<h2>3. LLM Tool Routing</h2>
+<p>
+  The <code>ChatAgent</code> exposes a tool schema to the Azure OpenAI Chat Completions API
+  (or optionally Microsoft Agent Framework). The LLM selects tools based on the user's
+  natural-language intent. System prompt engineering with explicit negative rules
+  (e.g., "NEVER call <code>get_project_details</code> when user wants to EDIT") is critical
+  for routing accuracy.
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart LR
+    subgraph ChatAgent["ChatAgent — Tool Schema"]
+        direction TB
+        T1["analyze_data"]
+        T2["add_visual_to_report"]
+        T3["create_custom_visual"]
+        T4["change_report"]
+        T5["plan_and_execute_report_task"]
+        T6["fabric_list_workspace"]
+        T7["get_project_details"]
+        T8["run_pbviz_agent"]
+        T9["run_database_agent"]
+        T10["query_data_source"]
+        T11["sharepoint_browse_files"]
+        T12["run_mcp_pbip_editor_agent"]
+        T13["get_design_guidelines"]
+    end
+
+    LLM["Azure OpenAI<br/>gpt-4o"] -->|"function_call"| ChatAgent
+
+    T1 --> SR1["run_analyst()"]
+    T2 --> SR2["add_visual_to_report()"]
+    T5 --> SR5["plan_and_execute_report_task()"]
+    T6 --> SR6["list_fabric_workspace()"]
+    T12 --> SR12["run_mcp_pbip_editor_agent()"]
+  </div>
+  <figcaption><strong>Figure 3.</strong> LLM tool selection. The ChatAgent presents 13 tools; the LLM chooses based on user intent and system prompt rules.</figcaption>
+</div>
+
+<!-- ===== Section 4 ===== -->
+<h2>4. Orchestrator: Two-Phase Parallel Execution</h2>
+<p>
+  The <code>CompanyAssistantService.submit_request()</code> method implements the core
+  orchestration pattern. Execution proceeds in four sequential stages, with the two
+  middle stages employing parallel fan-out/fan-in via <code>ThreadPoolExecutor</code>
+  (up to 6 concurrent workers per phase).
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart TD
+    REQ["User Request"] --> PLAN["<b>Stage 1: Planning</b><br/><span>PlannerAgent.plan()</span>"]
+    PLAN -->|"specialist_requests dict"| P1
+
+    subgraph P1["<b>Stage 2: Phase One</b> <span style='color:#2c5282'>PARALLEL ∥ max 6 workers</span>"]
+        direction LR
+        A1["DatabaseContext<br/>Agent"]
+        A2["DatasetSample<br/>Agent"]
+        A3["Dashboard<br/>Guidelines RAG"]
+        A4["PBVIZ<br/>Agent"]
+        A5["MCP PBIP<br/>Editor Agent"]
+        A6["Microsoft<br/>Lists Agent"]
+        A7["SharePoint<br/>Files Agent"]
+    end
+
+    P1 -->|"payloads feed forward"| P2
+
+    subgraph P2["<b>Stage 3: Phase Two</b> <span style='color:#2c5282'>PARALLEL ∥ max 6 workers</span>"]
+        direction LR
+        B1["Database<br/>Agent"]
+        B2["Analyst<br/>Agent"]
+    end
+
+    P2 --> POST
+
+    subgraph POST["<b>Stage 4: Post-Execution</b> <span style='color:#c05621'>SEQUENTIAL</span>"]
+        direction LR
+        C1["ReportAssistant<br/>Agent"]
+        C2["Governance<br/>Agent"]
+        C3["Learning<br/>Store"]
+    end
+
+    POST --> RR["RunRecord<br/>(aggregated artifacts)"]
+  </div>
+  <figcaption><strong>Figure 4.</strong> <code>CompanyAssistantService.submit_request()</code> four-stage execution model.
+  Phase One and Phase Two execute agents in parallel; planning and post-execution are sequential.
+  Data flows forward: Phase One outputs (e.g., <code>dataset_sample_payload</code>) are inputs to Phase Two agents.</figcaption>
+</div>
+
+<h3>4.1 Data Dependencies Between Phases</h3>
+<table>
+  <tr><th>Phase Two Agent</th><th>Depends On (Phase One Output)</th></tr>
+  <tr><td>DatabaseAgent</td><td><code>dataset_sample_payload</code> from DatasetSampleAgent</td></tr>
+  <tr><td>AnalystAgent</td><td><code>context_payload</code>, <code>dataset_sample_payload</code>, <code>guidelines_matches</code>, <code>pbviz_payload</code></td></tr>
+</table>
+
+<h3>4.2 Conditional Agent Activation</h3>
+<p>
+  Not all agents execute on every request. The <code>PlannerAgent</code> returns a
+  <code>specialist_requests</code> dictionary with boolean flags. Only agents whose
+  flags are <code>True</code> are included in the parallel execution pool. The
+  <code>DatabaseContextAgent</code> always runs (provides base context).
+</p>
+
+<!-- ===== Section 5 ===== -->
+<h2>5. Fabric Cloud Edit Flow</h2>
+<p>
+  When a user requests visual modifications to a Fabric-hosted report, the system executes
+  an 11-step sequential chain that bridges the cloud-native PBIR format with the local
+  PBIP editing format. This includes LLM-powered field resolution and post-push
+  quality control.
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart TD
+    USER["User: 'Add a pie chart<br/>with doctors to MyReport'"] --> FIND["1. _find_fabric_report()<br/><i>Fuzzy-match report name</i>"]
+    FIND --> PULL_R["2. graph.pull_fabric_item_definition()<br/><i>Download report PBIR</i>"]
+    PULL_R --> PULL_S["3. graph.pull_fabric_item_definition()<br/><i>Download semantic model</i>"]
+    PULL_S --> WRITE["4. Write PBIR to temp directory"]
+    WRITE --> CONVERT["5. _ensure_report_pages()<br/><i>PBIR → PBIP conversion</i>"]
+    CONVERT --> RESOLVE["6. _resolve_visual_fields()<br/><i>LLM reads TMDL, picks columns</i>"]
+    RESOLVE --> CREATE["7. ReportEditorService.create_visual()<br/><i>Create visual in PBIP structure</i>"]
+    CREATE --> SYNC["8. _sync_pages_to_report_json()<br/><i>PBIP → PBIR conversion</i>"]
+    SYNC --> PUSH["9. graph.push_fabric_item_definition()<br/><i>Upload to Fabric</i>"]
+    PUSH --> QC["10. _quality_control_visual()<br/><i>Pull back & verify</i>"]
+    QC --> MSG["11. Proactive message<br/>✅ or ⚠️"]
+
+    style RESOLVE fill:#e6f0ff,stroke:#2c5282
+    style QC fill:#f0fff0,stroke:#2f855a
+  </div>
+  <figcaption><strong>Figure 5.</strong> Fabric cloud edit flow — 11 sequential steps from user intent to verified visual.
+  Blue: LLM-powered field resolution. Green: Quality control verification loop.</figcaption>
+</div>
+
+<h3>5.1 Format Conversion Bridge</h3>
+<p>
+  Fabric stores reports in <strong>PBIR</strong> format (<code>report.json</code> with
+  <code>sections</code> array, stringified JSON in <code>config</code>/<code>query</code>/<code>filters</code>
+  fields). The local editor operates on <strong>PBIP</strong> format (directory tree with
+  <code>pages.json</code>, <code>page.json</code>, <code>visual.json</code> files).
+  Two conversion functions bridge these formats:
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart LR
+    subgraph PBIR["PBIR (Fabric Cloud)"]
+        RJ["report.json<br/><code>sections[].visualContainers[]</code><br/><i>config/query/filters as JSON strings</i>"]
+    end
+
+    subgraph PBIP["PBIP (Local Editor)"]
+        PJ["pages/pages.json"]
+        PG["pages/{name}/page.json"]
+        VJ["pages/{name}/visuals/{id}/visual.json"]
+    end
+
+    PBIR -->|"_ensure_report_pages()"| PBIP
+    PBIP -->|"_sync_pages_to_report_json()<br/>+ _pbip_visual_to_pbir_container()"| PBIR
+  </div>
+  <figcaption><strong>Figure 6.</strong> Bidirectional PBIR ↔ PBIP format conversion. The local editor works on PBIP; Fabric requires PBIR.</figcaption>
+</div>
+
+<h3>5.2 LLM-Powered Field Resolution</h3>
+<p>
+  When a user says "add a pie chart with doctors," the system must resolve "doctors"
+  to specific table columns. <code>_resolve_visual_fields()</code> reads all
+  <code>.tmdl</code> files from the semantic model, summarizes available tables and
+  columns, and asks the LLM to return a structured field mapping:
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+sequenceDiagram
+    participant SR as ServiceRunner
+    participant TMDL as TMDL Files
+    participant LLM as Azure OpenAI
+    participant RE as ReportEditorService
+
+    SR->>TMDL: _summarise_tmdl()<br/>Read all .tmdl files
+    TMDL-->>SR: Table/column/measure summary
+
+    SR->>LLM: "Pick best fields for pieChart<br/>given user wants 'doctors'"
+    LLM-->>SR: {"table": "DimDoctor",<br/>"fields": {"Category": "DoctorName",<br/>"Y": "Sum(ExperienceYears)"}}
+
+    SR->>RE: create_visual(type=pieChart,<br/>table=DimDoctor, fields={...})
+  </div>
+  <figcaption><strong>Figure 7.</strong> LLM-powered field resolution sequence. The LLM interprets user intent against the semantic model schema.</figcaption>
+</div>
+
+<!-- ===== Section 6 ===== -->
+<h2>6. Background Task Execution: Checklist Pattern</h2>
+<p>
+  For complex multi-step requests (e.g., "create a sales dashboard with three charts"),
+  the system decomposes the task into an ordered checklist of 3–8 steps. The
+  <code>ChecklistExecutor</code> runs these steps sequentially in a daemon thread,
+  sending proactive progress updates to the user after each step completes.
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+flowchart TD
+    USER["User: 'Build a sales dashboard<br/>with bar, pie, and line charts'"]
+    USER --> PLAN_LLM["plan_steps_with_llm()<br/><i>LLM decomposes into 3–8 steps</i>"]
+    PLAN_LLM --> ACK["Immediate response:<br/>checklist card to Teams"]
+    PLAN_LLM --> BG["ChecklistExecutor<br/>.run_in_background()<br/><i>(daemon thread)</i>"]
+
+    BG --> S1["Step 1: query_data_source()"]
+    S1 -->|"✓ proactive update"| S2["Step 2: add_visual_to_report()<br/><i>bar chart</i>"]
+    S2 -->|"✓ proactive update"| S3["Step 3: add_visual_to_report()<br/><i>pie chart</i>"]
+    S3 -->|"✓ proactive update"| S4["Step 4: add_visual_to_report()<br/><i>line chart</i>"]
+    S4 -->|"✓ proactive update"| DONE["_on_checklist_complete()<br/>Screenshot + confirmation card"]
+
+    style BG fill:#fff3e6,stroke:#c05621
+  </div>
+  <figcaption><strong>Figure 8.</strong> Checklist execution pattern. The user receives an immediate acknowledgment; steps execute sequentially in a background thread with proactive progress updates via Teams.</figcaption>
+</div>
+
+<h3>6.1 Step Dispatch Table</h3>
+<p>
+  Each checklist step has an <code>action</code> field that maps to a
+  <code>ServiceRunner</code> method via <code>_dispatch_checklist_step()</code>:
+</p>
+<table>
+  <tr><th>Action</th><th>ServiceRunner Method</th><th>Purpose</th></tr>
+  <tr><td><code>query_data_source</code></td><td><code>query_data_source()</code></td><td>Fetch data context</td></tr>
+  <tr><td><code>get_design_guidelines</code></td><td><code>get_design_guidelines()</code></td><td>RAG retrieval of design policies</td></tr>
+  <tr><td><code>add_visual</code></td><td><code>add_visual_to_report()</code></td><td>Add chart/visual to report</td></tr>
+  <tr><td><code>create_custom_visual</code></td><td><code>create_custom_visual()</code></td><td>Generate .pbiviz custom visual</td></tr>
+  <tr><td><code>edit_semantic_model</code></td><td><code>run_mcp_pbip_editor_agent()</code></td><td>Modify TMDL via MCP</td></tr>
+  <tr><td><code>change_report</code></td><td><code>change_report()</code></td><td>Modify report structure</td></tr>
+  <tr><td><code>download_sharepoint</code></td><td><code>sharepoint_download_and_process()</code></td><td>Fetch external data</td></tr>
+  <tr><td><code>capture_screenshot</code></td><td><code>capture_report_screenshot()</code></td><td>Visual verification</td></tr>
+</table>
+
+<!-- ===== Section 7 ===== -->
+<h2>7. Guided Flow: Report Creation Wizard</h2>
+<p>
+  The <code>FlowEngine</code> implements a state-machine wizard for new report creation.
+  It guides the user through a fixed sequence of steps, collecting inputs before
+  submitting to <code>CompanyAssistantService</code>.
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+stateDiagram-v2
+    [*] --> choose_data_source: "Create a dashboard"
+    choose_data_source --> upload_excel: User selects Excel
+    choose_data_source --> cloud_ingestion: User selects cloud source
+    upload_excel --> cloud_ingestion: File uploaded
+    cloud_ingestion --> report_name: Ingestion complete
+    report_name --> publish_target_type: Name provided
+    publish_target_type --> select_fabric_workspace: "Fabric" selected
+    publish_target_type --> select_sharepoint_site: "SharePoint" selected
+    select_fabric_workspace --> submit_build: Workspace selected
+    select_sharepoint_site --> submit_build: Site selected
+    submit_build --> [*]: CompanyAssistantService.submit_request()
+  </div>
+  <figcaption><strong>Figure 9.</strong> FlowEngine state machine for report creation wizard. Each state collects user input; the final state triggers the full orchestration pipeline.</figcaption>
+</div>
+
+<!-- ===== Section 8 ===== -->
+<h2>8. Quality Control Loop</h2>
+<p>
+  After pushing changes to Fabric, the system performs an automated verification step.
+  <code>_quality_control_visual()</code> re-downloads the report definition from Fabric
+  and inspects the visual containers for the expected visual type and non-empty projections.
+  The result is communicated to the user via proactive messaging.
+</p>
+
+<div class="figure">
+  <div class="mermaid">
+sequenceDiagram
+    participant SR as ServiceRunner
+    participant Fabric as Fabric REST API
+    participant PM as ProactiveMessenger
+    participant User as Teams User
+
+    SR->>Fabric: push_fabric_item_definition()
+    Fabric-->>SR: 200 OK
+
+    SR->>Fabric: pull_fabric_item_definition()
+    Fabric-->>SR: Updated report.json
+
+    SR->>SR: Inspect visualContainers<br/>for expected type + projections
+
+    alt Visual found with projections
+        SR->>PM: "✅ Verified: pieChart with<br/>2 field bindings in Fabric"
+    else Visual missing or empty
+        SR->>PM: "⚠️ Visual saved but may<br/>be incomplete — check manually"
+    end
+
+    PM->>User: Proactive Teams message
+  </div>
+  <figcaption><strong>Figure 10.</strong> Quality control verification loop. After every push, the system pulls the report back and verifies the visual was correctly persisted.</figcaption>
+</div>
+
+<!-- ===== Section 9 ===== -->
+<h2>9. Execution Patterns Summary</h2>
+
+<table>
+  <tr>
+    <th>Component</th>
+    <th>Pattern</th>
+    <th>Concurrency</th>
+    <th>File</th>
+  </tr>
+  <tr>
+    <td>CompanyAssistantService</td>
+    <td>Two-phase fan-out/fan-in</td>
+    <td><span class="parallel-badge">PARALLEL</span> 6 workers/phase</td>
+    <td><code>company_assistant/service.py</code></td>
+  </tr>
+  <tr>
+    <td>MessageRouter</td>
+    <td>Decision tree with early exits</td>
+    <td><span class="seq-badge">SEQUENTIAL</span></td>
+    <td><code>teams/message_router.py</code></td>
+  </tr>
+  <tr>
+    <td>ChatAgent</td>
+    <td>LLM inference with tier retry</td>
+    <td><span class="seq-badge">SEQUENTIAL</span></td>
+    <td><code>teams/chat_agent.py</code></td>
+  </tr>
+  <tr>
+    <td>ChecklistExecutor</td>
+    <td>Sequential steps in daemon thread</td>
+    <td><span class="seq-badge">SEQUENTIAL</span> (background)</td>
+    <td><code>teams/checklist.py</code></td>
+  </tr>
+  <tr>
+    <td>FlowEngine</td>
+    <td>State machine wizard</td>
+    <td><span class="seq-badge">SEQUENTIAL</span></td>
+    <td><code>teams/flow_engine.py</code></td>
+  </tr>
+  <tr>
+    <td>Fabric Edit Chain</td>
+    <td>11-step sequential pipeline</td>
+    <td><span class="seq-badge">SEQUENTIAL</span></td>
+    <td><code>teams/services.py</code></td>
+  </tr>
+  <tr>
+    <td>Quality Control</td>
+    <td>Post-push verification loop</td>
+    <td><span class="seq-badge">SEQUENTIAL</span></td>
+    <td><code>teams/services.py</code></td>
+  </tr>
+</table>
+
+<!-- ===== Section 10 ===== -->
+<h2>10. Why This Is Not Visible in Azure AI Foundry</h2>
+<p>
+  Azure AI Foundry's visual workflow builder is designed for linear,
+  prompt-chaining pipelines. This system uses Foundry solely as an LLM endpoint
+  (<code>FoundryChatClient</code> for inference), not as an orchestration layer. The
+  orchestration logic — parallel execution, conditional agent activation, format
+  conversion, quality control loops — is implemented in Python code
+  (<code>CompanyAssistantService</code>, <code>ChecklistExecutor</code>,
+  <code>FlowEngine</code>), which cannot be represented in Foundry's
+  drag-and-drop interface. This is by design: the programmatic approach supports
+  patterns (fan-out/fan-in, cross-phase data dependencies, post-execution verification)
+  that exceed the expressiveness of visual workflow builders.
+</p>
+
+<div class="footnote">
+  <p>
+    <strong>Source files:</strong>
+    <code>src/teams/services.py</code>,
+    <code>src/teams/chat_agent.py</code>,
+    <code>src/teams/message_router.py</code>,
+    <code>src/teams/checklist.py</code>,
+    <code>src/teams/flow_engine.py</code>,
+    <code>src/company_assistant/service.py</code>,
+    <code>src/company_assistant/agents.py</code>.
+    All diagrams generated from code analysis, April 2026.
+  </p>
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'neutral',
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true, showSequenceNumbers: false },
+    themeVariables: {
+      fontFamily: '"EB Garamond", "Times New Roman", serif',
+      fontSize: '14px',
+      primaryColor: '#e6f0ff',
+      primaryBorderColor: '#2c5282',
+      primaryTextColor: '#1a1a1a',
+      lineColor: '#555',
+      secondaryColor: '#fff3e6',
+      tertiaryColor: '#f0fff0'
+    }
+  });
+</script>
+</body>
+</html>

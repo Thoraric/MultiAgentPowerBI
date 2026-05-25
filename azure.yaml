@@ -1,0 +1,20 @@
+# Azure Developer CLI (azd) configuration
+# Deploy with: azd up
+
+name: coassist-work-bot
+metadata:
+  template: azd-init@1.0.0
+
+services:
+  api:
+    project: .
+    language: python
+    host: containerapp
+    docker:
+      path: ./Dockerfile
+      context: .
+      remoteBuild: true
+
+infra:
+  provider: bicep
+  path: ./infra/azd

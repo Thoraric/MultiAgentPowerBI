@@ -1,0 +1,15 @@
+{
+  "sessions": {
+    "vis-demo": {
+      "project_id": "vis-demo",
+      "created_utc": "2026-03-27T15:36:19.940652+00:00",
+      "run_count": 0,
+      "agent_id": "a1",
+      "thread_id": "t1",
+      "vector_store_id": "v1",
+      "instructions_hash": "h1",
+      "persistent": true,
+      "last_used_utc": "2026-03-27T15:36:19.940652+00:00"
+    }
+  }
+}

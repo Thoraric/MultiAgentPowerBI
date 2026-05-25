@@ -1,0 +1,136 @@
+{
+  "1": {
+    "context": null,
+    "created_at": "2026-03-08T18:24:52.785528+00:00",
+    "display_name": "first demo name",
+    "latest_commit": "2458f073d1a20114cb61154beb8036a81904ea40",
+    "managed_path": "D:\\projects\\automatedagent\\data\\pbip-repository\\projects\\1",
+    "metadata": {
+      "external_bindings": [],
+      "format": "pbip-modern",
+      "mcp": {}
+    },
+    "pbip_manifest_path": "D:\\projects\\automatedagent\\data\\pbip-repository\\projects\\1\\powerbifile.pbip",
+    "project_id": "1",
+    "source_path": "D:\\projects\\automatedagent\\powerbi",
+    "summary": {
+      "counts": {
+        "data_sources": 0,
+        "measures": 0,
+        "relationships": 1,
+        "reports": 1,
+        "tables": 3
+      },
+      "data_sources": [],
+      "external_bindings": [],
+      "metadata": {
+        "external_bindings": [],
+        "format": "pbip-modern",
+        "manifest": {
+          "artifacts": [
+            {
+              "report": {
+                "path": "powerbifile.Report"
+              }
+            }
+          ],
+          "settings": {
+            "enableAutoRecovery": true
+          },
+          "version": "1.0"
+        },
+        "manifest_path": "D:\\projects\\automatedagent\\data\\pbip-repository\\projects\\1\\powerbifile.pbip"
+      },
+      "name": "1",
+      "path": "D:\\projects\\automatedagent\\data\\pbip-repository\\projects\\1",
+      "relationships": [
+        {
+          "cardinality": "Many-to-One",
+          "from_column": "Date",
+          "from_table": "Sheet1",
+          "name": "2f945c5d-2cc8-4463-89d5-f051d9607524",
+          "to_column": "Date",
+          "to_table": "LocalDateTable_db027d44-31cf-43c2-951c-9b8bbef577f0"
+        }
+      ],
+      "reports": [
+        {
+          "metadata": {
+            "path": "D:\\projects\\automatedagent\\data\\pbip-repository\\projects\\1\\powerbifile.Report",
+            "visual_types": [
+              "pieChart"
+            ]
+          },
+          "name": "powerbifile.Report",
+          "pages": [
+            "Page 1"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Date",
+            "Year = YEAR([Date])",
+            "MonthNo = MONTH([Date])",
+            "Month = FORMAT([Date], \"MMMM\")",
+            "QuarterNo = INT(([MonthNo] + 2) / 3)",
+            "Quarter = \"Qtr \" & [QuarterNo]",
+            "Day = DAY([Date])"
+          ],
+          "measures": [],
+          "name": "DateTableTemplate_f49cae54-e5a5-4894-9ca3-35611fcb38bb",
+          "source": "external-context"
+        },
+        {
+          "columns": [
+            "Date",
+            "Year = YEAR([Date])",
+            "MonthNo = MONTH([Date])",
+            "Month = FORMAT([Date], \"MMMM\")",
+            "QuarterNo = INT(([MonthNo] + 2) / 3)",
+            "Quarter = \"Qtr \" & [QuarterNo]",
+            "Day = DAY([Date])"
+          ],
+          "measures": [],
+          "name": "LocalDateTable_db027d44-31cf-43c2-951c-9b8bbef577f0",
+          "source": "external-context"
+        },
+        {
+          "columns": [
+            "Transaction_ID",
+            "Product_ID",
+            "Product_Name",
+            "Quantity_Sold",
+            "Revenue",
+            "CurrencyA",
+            "Revenue_DKK",
+            "CurrencyB",
+            "Date",
+            "Store_ID",
+            "Was_Bundle",
+            "Possible_Error",
+            "Original_Product_ID",
+            "Original_Product_Name",
+            "Region",
+            "City",
+            "Online_Store",
+            "Item Description English",
+            "Global launch",
+            "Theme",
+            "LEGO EURO RRP",
+            "RRP Price DKK",
+            "Age mark",
+            "Box size",
+            "Brick Count"
+          ],
+          "measures": [],
+          "name": "Sheet1",
+          "source": "external-context"
+        }
+      ],
+      "version": "1.0"
+    },
+    "updated_at": "2026-03-08T18:24:52.785528+00:00"
+  }
+}

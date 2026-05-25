@@ -1,0 +1,106 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+secrets.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Documentation
+docs/_build/
+
+# Logs
+logs/
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Temp files
+temp/
+tmp/
+*.tmp
+
+# Archives — never include binary bloat in container images
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Runtime logs & debug dumps
+runtime-logs*/
+
+# Stale data folders
+data/edit-backups/
+data/current-webapp-logs/
+data/deploy-root/
+data/mock-datasets/
+excel/
+
+# Test session state
+.test-sessions*/
+
+# Local dev
+.venv/
+.venv-local/
+data-local/
+data-local-test/
+
+# Archive and test data
+_archive/
+tests/
+powerbi/
+.azure/
+teams-app-package/
+.github/
+
+# Scripts and docs — not needed in container
+scripts/
+docs/
+infra/
+*.md
